@@ -79,3 +79,13 @@ $duration-deliberate:700ms;
     transform: translateX(100%);
   }
 }
+
+// ── Skeleton Shimmer (NN/g recommended loading indicator) ────────────────────
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}

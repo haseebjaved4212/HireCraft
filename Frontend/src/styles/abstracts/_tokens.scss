@@ -1,50 +1,58 @@
-// ═══════════════════════════════════════════════════════════════════════════════
-// LIGHT EDITORIAL STUDIO DESIGN SYSTEM: TOKENS
-// ═══════════════════════════════════════════════════════════════════════════════
+// ═════════════════════════ Design Tokens ═══════════════════════════
 
-// ── Palette: Paper Canvas & Surface Tiers ─────────────────────────────────────
-$paper-base:             #F6F2EA; // Warm cream primary canvas
-$paper-surface-raised:   #FCFAF6; // Lighter raised surface for content areas (workspace, report center, forms)
-$paper-surface-deep:     #EDE8DE; // Deeper surface for auth left panel, report left nav & right rail
-$paper-surface:          $paper-surface-raised; // Content surface default
-$paper-card:             $paper-surface-raised; // Content card default
-$paper-elevated:         #F3EFE7; // Subtle interactive hover layer
-$paper-sunken:           #EDE8DE; // Inset inputs & deep recesses
+// ── Palette: Canvas & Surface ───────────────────────────────────────
+$paper-base:             #F8FAFC;  // Light cool canvas (page background)
+$paper-surface-raised:   #FFFFFF;  // Card / panel background
+$paper-surface-deep:     #F1F5F9;  // Deep surfaces (sidebars, auth panels)
+$paper-surface:          $paper-surface-raised;
+$paper-card:             $paper-surface-raised;
+$paper-elevated:         #F5FAFF;  // Hover highlight (very light blue tint)
+$paper-sunken:           #E2E8F0;  // Recessed surfaces / input backgrounds
 
-// ── Editorial Hairlines & Borders ─────────────────────────────────────────────
-$rule-hairline:          #DDD6C8; // Subtle 1px dividing hairline
-$rule-border:            #DDD6C8; // Content & field outline
-$rule-border-hover:      #B7AE9C; // Interactive boundary hover
-$rule-border-focus:      #2D3FE0; // Cobalt focus boundary
+// ── Borders & Dividers ─────────────────────────────────────────────
+$rule-hairline:          #E2E8F0;  // 1px divider (cool grey)
+$rule-border:            #CBD5E0;  // Content and field outline (gray-300)
+$rule-border-hover:      #2563EB;  // Blue focus/hover border (accent)
+$rule-border-focus:      #1E40AF;  // Darker blue on focus
 
-// ── Ink Typography Tiers ──────────────────────────────────────────────────────
-$ink-primary:            #1C1A17; // Deepest carbon ink (warm, never pure black)
-$ink-secondary:          #5A554E; // Muted mineral stone for editorial body/descriptions
-$ink-muted:              #8C8476; // Quiet captions, timestamps, placeholders
-$ink-faint:              #BDB5A5; // Inactive indicators & hairline marks
-$ink-inverse:            #F6F2EA; // Contrast paper text for solid buttons
+// ── Typography (Ink) ───────────────────────────────────────────────
+$ink-primary:            #111827;  // Near-black for main text
+$ink-secondary:          #4B5563;  // Dark gray (body text)
+$ink-muted:              #6B7280;  // Medium gray (captions/placeholders)
+$ink-faint:              #9CA3AF;  // Light gray (disabled text)
+$ink-inverse:            #FFFFFF;  // For text on dark/buttons
 
-// ── Primary Action Accent (Cobalt) ────────────────────────────────────────────
-$accent-cobalt:          #2D3FE0; // Authoritative electric royal cobalt
-$accent-cobalt-hover:    #1F2FBD; // Deep ink cobalt for active/hover states
-$accent-cobalt-wash:     #ECEEFC; // 8% tint for active chips & highlight pills
+// ── Primary Accent (Blue) ──────────────────────────────────────────
+$accent-cobalt:          #2563EB;  // Royal blue (primary buttons, links)
+$accent-cobalt-hover:    #1E40AF;  // Darker blue for hover/active
+$accent-cobalt-wash:     #DBEAFE;  // Light blue background (tint)
 
-// ── Semantic Accents ──────────────────────────────────────────────────────────
-$accent-terracotta:      #C8553D; // Natural matte terracotta for gaps and warnings
-$accent-terracotta-wash: #FAF0EE;
-$accent-terracotta-border:#EDC8C0;
+// ── Semantic Accents ────────────────────────────────────────────────
+// (Rename from old terracotta/sage/butter to semantic names)
+$accent-danger:          #DC2626;  // Error or gap (red)
+$accent-danger-wash:     #FEE2E2;
+$accent-danger-border:   #FECACA;
+$accent-success:         #059669;  // Success or positive (green)
+$accent-success-wash:    #D1FAE5;
+$accent-success-border:  #6EE7B7;
+$accent-warning:         #D97706;  // Warning / notice (amber)
+$accent-warning-wash:    #FEF3C7;
+$accent-warning-border:  #FDE68A;
 
-$accent-sage:            #8FA58A; // Botanical muted sage for strengths & high scores
-$accent-sage-dark:       #3A5437; // Contrast ink for sage tags
-$accent-sage-wash:       #F0F4EF;
-$accent-sage-border:     #D2E0D0;
+// Backwards-compatible aliases for legacy tokens
+$accent-terracotta:        $accent-danger;
+$accent-terracotta-wash:   $accent-danger-wash;
+$accent-terracotta-border: $accent-danger-border;
+$accent-sage:              $accent-success;
+$accent-sage-dark:         $accent-success;
+$accent-sage-wash:         $accent-success-wash;
+$accent-sage-border:       $accent-success-border;
+$accent-butter:            $accent-warning;
+$accent-butter-dark:       $accent-warning;
+$accent-butter-wash:       $accent-warning-wash;
+$accent-butter-border:     $accent-warning-border;
 
-$accent-butter:          #DDA73A; // Muted aged butter yellow for highlights
-$accent-butter-dark:     #6E5114;
-$accent-butter-wash:     #FBF6EB;
-$accent-butter-border:   #EBD9A8;
-
-// ── Spacing Scale (8px Grid Alignment) ────────────────────────────────────────
+// ── Spacing (8px Grid) ─────────────────────────────────────────────
 $space-0:                0;
 $space-1:                0.25rem;  // 4px
 $space-2:                0.5rem;   // 8px
@@ -58,14 +66,14 @@ $space-12:               3rem;     // 48px
 $space-16:               4rem;     // 64px
 $space-20:               5rem;     // 80px
 
-// ── Corner Radii (Two Values Only: 6px Controls, 12px Surfaces) ───────────────
+// ── Corner Radii ───────────────────────────────────────────────────
 $radius-xs:              6px;
 $radius-sm:              6px;
 $radius-md:              6px;
 $radius-lg:              12px;
-$radius-pill:            9999px; // Avatar only
+$radius-pill:            9999px;
 
-// ── Z-Index Layers ────────────────────────────────────────────────────────────
+// ── Z-Index Layers ─────────────────────────────────────────────────
 $z-canvas:               0;
 $z-surface:              1;
 $z-overlay:              10;
@@ -73,10 +81,9 @@ $z-sticky:               20;
 $z-dropdown:             30;
 $z-modal:                50;
 
-// ── CSS Custom Properties (:root) ─────────────────────────────────────────────
-// Components exclusively read var(--...) from here
+// ── CSS Custom Properties ──────────────────────────────────────────
 :root {
-  // Surfaces: Max 2 Tonal Levels (Page vs Content vs Deep)
+  // Surfaces
   --color-canvas: #{$paper-base};
   --color-surface: #{$paper-surface-raised};
   --color-surface-raised: #{$paper-surface-raised};
@@ -91,29 +98,44 @@ $z-modal:                50;
   --color-border-hover: #{$rule-border-hover};
   --color-border-focus: #{$rule-border-focus};
 
-  // Ink Typography
+  // Typography (Ink)
   --color-ink: #{$ink-primary};
   --color-ink-secondary: #{$ink-secondary};
   --color-ink-muted: #{$ink-muted};
   --color-ink-faint: #{$ink-faint};
   --color-ink-inverse: #{$ink-inverse};
 
-  // Accents
-  --color-cobalt: #{$accent-cobalt};
-  --color-cobalt-hover: #{$accent-cobalt-hover};
-  --color-cobalt-wash: #{$accent-cobalt-wash};
+  // Primary Accent (Blue)
+  --color-primary: #{$accent-cobalt};
+  --color-primary-hover: #{$accent-cobalt-hover};
+  --color-primary-wash: #{$accent-cobalt-wash};
 
-  --color-terracotta: #{$accent-terracotta};
-  --color-terracotta-wash: #{$accent-terracotta-wash};
-  --color-terracotta-border: #{$accent-terracotta-border};
+  // Primary accent legacy aliases
+  --color-cobalt: var(--color-primary);
+  --color-cobalt-hover: var(--color-primary-hover);
+  --color-cobalt-wash: var(--color-primary-wash);
 
-  --color-sage: #{$accent-sage-dark};
-  --color-sage-wash: #{$accent-sage-wash};
-  --color-sage-border: #{$accent-sage-border};
+  // Semantic Accents
+  --color-danger: #{$accent-danger};
+  --color-danger-wash: #{$accent-danger-wash};
+  --color-danger-border: #{$accent-danger-border};
+  --color-success: #{$accent-success};
+  --color-success-wash: #{$accent-success-wash};
+  --color-success-border: #{$accent-success-border};
+  --color-warning: #{$accent-warning};
+  --color-warning-wash: #{$accent-warning-wash};
+  --color-warning-border: #{$accent-warning-border};
 
-  --color-butter: #{$accent-butter-dark};
-  --color-butter-wash: #{$accent-butter-wash};
-  --color-butter-border: #{$accent-butter-border};
+  // Legacy semantic aliases (terracotta -> danger, sage -> success, butter -> warning)
+  --color-terracotta: var(--color-danger);
+  --color-terracotta-wash: var(--color-danger-wash);
+  --color-terracotta-border: var(--color-danger-border);
+  --color-sage: var(--color-success);
+  --color-sage-wash: var(--color-success-wash);
+  --color-sage-border: var(--color-success-border);
+  --color-butter: var(--color-warning);
+  --color-butter-wash: var(--color-warning-wash);
+  --color-butter-border: var(--color-warning-border);
 
   // Spacing
   --space-1: #{$space-1};
@@ -128,18 +150,18 @@ $z-modal:                50;
   --space-16: #{$space-16};
   --space-20: #{$space-20};
 
-  // Radii: 6px controls, 12px large surfaces
-  --radius-xs: 6px;
-  --radius-sm: 6px;
-  --radius-md: 6px;
-  --radius-lg: 12px;
-  --radius-pill: 9999px;
+  // Radii
+  --radius-xs: #{$radius-xs};
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --radius-pill: #{$radius-pill};
 
-  // Shadows: No shadows on static cards
-  --shadow-subtle: none;
-  --shadow-card: none;
-  --shadow-float: 0 12px 32px rgba(28, 26, 23, 0.08);
+  // Shadows (flat design: minimal shadows)
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 6px 16px rgba(0, 0, 0, 0.08);
 
-  // Focus Ring
+  // Focus Ring (blue outline + canvas-white padding)
   --focus-ring: 0 0 0 2px #{$paper-base}, 0 0 0 4px #{$accent-cobalt};
 }

@@ -68,11 +68,40 @@ const Interview = () => {
 
     if (loading) {
         return (
-            <main className='loading-screen'>
-                <div className='loading-badge'>Retrieving Analysis</div>
-                <h1 className='loading-title'>Loading your interview plan...</h1>
-                <div className='loading-meter' />
-            </main>
+            <div className='report-skeleton-page' aria-busy="true" aria-label="Loading interview strategy plan">
+                <div className='report-skeleton-layout'>
+                    <aside className='report-skeleton-nav' aria-hidden="true">
+                        <div className='skeleton-box' style={{ height: '36px', width: '110px', marginBottom: '16px' }} />
+                        <div className='skeleton-text' style={{ width: '60px', marginBottom: '8px' }} />
+                        <div className='skeleton-box' style={{ height: '40px', width: '100%', marginBottom: '8px' }} />
+                        <div className='skeleton-box' style={{ height: '40px', width: '100%', marginBottom: '8px' }} />
+                        <div className='skeleton-box' style={{ height: '40px', width: '100%' }} />
+                        <div className='skeleton-box' style={{ height: '44px', width: '100%', marginTop: 'auto' }} />
+                    </aside>
+
+                    <main className='report-skeleton-content' aria-hidden="true">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', paddingBottom: '16px', borderBottom: '1px solid var(--color-border-hairline)' }}>
+                            <div className='skeleton-text skeleton-text--title' style={{ width: '220px', margin: 0 }} />
+                            <div className='skeleton-box' style={{ height: '24px', width: '90px' }} />
+                        </div>
+                        {[1, 2, 3].map((n) => (
+                            <div key={n} className='skeleton-box' style={{ height: '88px', width: '100%', marginBottom: '12px' }} />
+                        ))}
+                    </main>
+
+                    <aside className='report-skeleton-sidebar' aria-hidden="true">
+                        <div className='skeleton-circle' style={{ width: '108px', height: '108px', marginBottom: '12px' }} />
+                        <div className='skeleton-text skeleton-text--line' style={{ width: '140px', height: '14px' }} />
+                        <div style={{ width: '100%', borderTop: '1px solid var(--color-border-hairline)', margin: '16px 0' }} />
+                        <div className='skeleton-text' style={{ width: '80px', height: '12px', alignSelf: 'flex-start', marginBottom: '8px' }} />
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', width: '100%' }}>
+                            <div className='skeleton-box' style={{ height: '28px', width: '120px' }} />
+                            <div className='skeleton-box' style={{ height: '28px', width: '95px' }} />
+                            <div className='skeleton-box' style={{ height: '28px', width: '110px' }} />
+                        </div>
+                    </aside>
+                </div>
+            </div>
         );
     }
 

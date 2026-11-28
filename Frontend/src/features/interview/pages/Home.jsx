@@ -50,6 +50,11 @@ const GenerationLoader = () => {
                         );
                     })}
                 </div>
+                <div className='loading-skeleton-preview' aria-hidden="true">
+                    <div className='skeleton-text skeleton-text--title' />
+                    <div className='skeleton-text skeleton-text--line' />
+                    <div className='skeleton-text skeleton-text--short' />
+                </div>
             </div>
         </main>
     );

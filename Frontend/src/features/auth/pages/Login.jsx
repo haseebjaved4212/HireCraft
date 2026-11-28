@@ -29,7 +29,10 @@ const Login = () => {
         <main className="auth-page">
             <div className="auth-split">
                 <aside className="auth-panel">
-                    <Link to="/" className="auth-wordmark">HireCraft</Link>
+                    <Link to="/" className="auth-wordmark" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                        <img src="/HireCraft-Favicon.png" alt="" width="24" height="24" style={{ borderRadius: '4px', display: 'block' }} />
+                        HireCraft
+                    </Link>
                     <div className="auth-panel__content">
                         <h2 className="auth-panel__statement">
                             Prepare for the job you want, not a generic one.

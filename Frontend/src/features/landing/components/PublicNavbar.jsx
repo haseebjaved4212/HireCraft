@@ -28,11 +28,7 @@ const PublicNavbar = () => {
                 {/* Brand Wordmark */}
                 <Link to="/" className="public-nav__brand" onClick={closeMenu}>
                     <span className="public-nav__mark" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                            <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                            <polyline points="2 17 12 22 22 17" />
-                            <polyline points="2 12 12 17 22 12" />
-                        </svg>
+                        <img src="/HireCraft-Favicon.png" alt="" width="22" height="22" style={{ borderRadius: '4px', display: 'block' }} />
                     </span>
                     <span className="public-nav__wordmark">HireCraft</span>
                 </Link>

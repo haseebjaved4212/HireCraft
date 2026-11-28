@@ -55,9 +55,11 @@
     justify-content: center;
     color: var(--color-cobalt);
 
-    svg {
+    svg, img {
       width: 18px;
       height: 18px;
+      display: block;
+      border-radius: 4px;
     }
   }
 

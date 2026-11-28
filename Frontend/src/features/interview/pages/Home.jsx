@@ -159,7 +159,10 @@ const Home = () => {
         <div className='home-page'>
             {/* ── 1. Top Bar ── */}
             <header className='home-topbar'>
-                <Link to="/" className='home-topbar__wordmark'>HireCraft</Link>
+                <Link to="/" className='home-topbar__wordmark' style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                    <img src="/HireCraft-Favicon.png" alt="" width="22" height="22" style={{ borderRadius: '4px', display: 'block' }} />
+                    HireCraft
+                </Link>
                 <div className='home-topbar__user'>
                     <span className='home-topbar__avatar' aria-hidden="true">{avatarInitial}</span>
                     <span className='home-topbar__username' title={usernameRaw}>{truncatedUsername}</span>

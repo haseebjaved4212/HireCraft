@@ -1,46 +1,138 @@
-// ═══════════════════════════════════════════════════════════════════════════════
-// LIGHT EDITORIAL STUDIO: TYPOGRAPHY
-// ═══════════════════════════════════════════════════════════════════════════════
+// ═════════════════════════ Design Tokens ═══════════════════════════
 
-// ── Font Family Stacks ────────────────────────────────────────────────────────
-$font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-$font-ui:      'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-$font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+// ── Palette: Canvas & Surface ───────────────────────────────────────
+$paper-base:             #F8FAFC;  // Light cool canvas (page background)
+$paper-surface-raised:   #FFFFFF;  // Card / panel background
+$paper-surface-deep:     #F1F5F9;  // Deep surfaces (sidebars, auth panels)
+$paper-surface:          $paper-surface-raised;
+$paper-card:             $paper-surface-raised;
+$paper-elevated:         #F5FAFF;  // Hover highlight (very light blue tint)
+$paper-sunken:           #E2E8F0;  // Recessed surfaces / input backgrounds
 
-// ── Font Weights ──────────────────────────────────────────────────────────────
-$weight-regular:   400;
-$weight-medium:    500;
-$weight-semibold:  600;
-$weight-bold:      700;
+// ── Borders & Dividers ─────────────────────────────────────────────
+$rule-hairline:          #E2E8F0;  // 1px divider (cool grey)
+$rule-border:            #CBD5E0;  // Content and field outline (gray-300)
+$rule-border-hover:      #2563EB;  // Blue focus/hover border (accent)
+$rule-border-focus:      #1E40AF;  // Darker blue on focus
 
-// ── Fluid Typography Scale (CSS Custom Properties) ────────────────────────────
+// ── Typography (Ink) ───────────────────────────────────────────────
+$ink-primary:            #111827;  // Near-black for main text
+$ink-secondary:          #4B5563;  // Dark gray (body text)
+$ink-muted:              #6B7280;  // Medium gray (captions/placeholders)
+$ink-faint:              #9CA3AF;  // Light gray (disabled text)
+$ink-inverse:            #FFFFFF;  // For text on dark/buttons
+
+// ── Primary Accent (Blue) ──────────────────────────────────────────
+$accent-cobalt:          #2563EB;  // Royal blue (primary buttons, links)
+$accent-cobalt-hover:    #1E40AF;  // Darker blue for hover/active
+$accent-cobalt-wash:     #DBEAFE;  // Light blue background (tint)
+
+// ── Semantic Accents ────────────────────────────────────────────────
+// (Rename from old terracotta/sage/butter to semantic names)
+$accent-danger:          #DC2626;  // Error or gap (red)
+$accent-danger-wash:     #FEE2E2;
+$accent-danger-border:   #FECACA;
+$accent-success:         #059669;  // Success or positive (green)
+$accent-success-wash:    #D1FAE5;
+$accent-success-border:  #6EE7B7;
+$accent-warning:         #D97706;  // Warning / notice (amber)
+$accent-warning-wash:    #FEF3C7;
+$accent-warning-border:  #FDE68A;
+
+// ── Spacing (8px Grid) ─────────────────────────────────────────────
+$space-0:                0;
+$space-1:                0.25rem;  // 4px
+$space-2:                0.5rem;   // 8px
+$space-3:                0.75rem;  // 12px
+$space-4:                1rem;     // 16px
+$space-5:                1.25rem;  // 20px
+$space-6:                1.5rem;   // 24px
+$space-8:                2rem;     // 32px
+$space-10:               2.5rem;   // 40px
+$space-12:               3rem;     // 48px
+$space-16:               4rem;     // 64px
+$space-20:               5rem;     // 80px
+
+// ── Corner Radii ───────────────────────────────────────────────────
+$radius-xs:              6px;
+$radius-sm:              6px;
+$radius-md:              6px;
+$radius-lg:              12px;
+$radius-pill:            9999px;
+
+// ── Z-Index Layers ─────────────────────────────────────────────────
+$z-canvas:               0;
+$z-surface:              1;
+$z-overlay:              10;
+$z-sticky:               20;
+$z-dropdown:             30;
+$z-modal:                50;
+
+// ── CSS Custom Properties ──────────────────────────────────────────
 :root {
-  --font-display: #{$font-display};
-  --font-ui: #{$font-ui};
-  --font-mono: #{$font-mono};
+  // Surfaces
+  --color-canvas: #{$paper-base};
+  --color-surface: #{$paper-surface-raised};
+  --color-surface-raised: #{$paper-surface-raised};
+  --color-surface-deep: #{$paper-surface-deep};
+  --color-card: #{$paper-surface-raised};
+  --color-elevated: #{$paper-elevated};
+  --color-sunken: #{$paper-sunken};
 
-  // Fluid Display Headlines (Loosened tracking per guidelines, capped at 3.5rem)
-  --text-hero: clamp(2.25rem, 4vw, 3.5rem);
-  --text-h1:   clamp(1.75rem, 2.5vw + 0.5rem, 2.5rem);
-  --text-h2:   clamp(1.25rem, 1.5vw + 0.5rem, 1.85rem);
-  --text-h3:   clamp(1.05rem, 1vw + 0.4rem, 1.35rem);
+  // Borders & Dividers
+  --color-border-hairline: #{$rule-hairline};
+  --color-border: #{$rule-border};
+  --color-border-hover: #{$rule-border-hover};
+  --color-border-focus: #{$rule-border-focus};
 
-  // Body & Reading Text (Generous line height for magazine readability)
-  --text-lead: 1.0625rem;  // 17px, line-height 1.6
-  --text-body: 0.9375rem;  // 15px, line-height 1.6
-  --text-sub:  0.84375rem; // 13.5px, line-height 1.5
-  --text-meta: 0.75rem;    // 12px, line-height 1.4
+  // Typography (Ink)
+  --color-ink: #{$ink-primary};
+  --color-ink-secondary: #{$ink-secondary};
+  --color-ink-muted: #{$ink-muted};
+  --color-ink-faint: #{$ink-faint};
+  --color-ink-inverse: #{$ink-inverse};
 
-  // Letter Spacing Tiers (Loosened tracking: no tighter than -0.01em)
-  --track-tight: -0.01em;
-  --track-snug:  -0.005em;
-  --track-normal: 0em;
-  --track-wide:   0.04em;
-  --track-caps:   0.08em;
+  // Primary Accent (Blue)
+  --color-primary: #{$accent-cobalt};
+  --color-primary-hover: #{$accent-cobalt-hover};
+  --color-primary-wash: #{$accent-cobalt-wash};
 
-  // Leading Tiers (Display line-height 1.1, body 1.6)
-  --leading-tight: 1.1;
-  --leading-snug:  1.25;
-  --leading-body:  1.6;
-  --leading-loose: 1.75;
+  // Semantic Accents
+  --color-danger: #{$accent-danger};
+  --color-danger-wash: #{$accent-danger-wash};
+  --color-danger-border: #{$accent-danger-border};
+  --color-success: #{$accent-success};
+  --color-success-wash: #{$accent-success-wash};
+  --color-success-border: #{$accent-success-border};
+  --color-warning: #{$accent-warning};
+  --color-warning-wash: #{$accent-warning-wash};
+  --color-warning-border: #{$accent-warning-border};
+
+  // Spacing
+  --space-1: #{$space-1};
+  --space-2: #{$space-2};
+  --space-3: #{$space-3};
+  --space-4: #{$space-4};
+  --space-5: #{$space-5};
+  --space-6: #{$space-6};
+  --space-8: #{$space-8};
+  --space-10: #{$space-10};
+  --space-12: #{$space-12};
+  --space-16: #{$space-16};
+  --space-20: #{$space-20};
+
+  // Radii
+  --radius-xs: #{$radius-xs};
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --radius-pill: #{$radius-pill};
+
+  // Shadows (flat design: minimal shadows)
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 6px 16px rgba(0, 0, 0, 0.08);
+
+  // Focus Ring (blue outline + canvas-white padding)
+  --focus-ring: 0 0 0 2px #{$paper-base}, 0 0 0 4px #{$accent-cobalt};
 }
